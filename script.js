@@ -4,6 +4,15 @@
   const cw2 = document.getElementById('cw2')
   const cw3 = document.getElementById('cw3')
   const answer = document.getElementById('answer')
+  const popup = document.getElementById('popup')
+
+  function showPopup() {
+    popup.classList.remove('hidden');
+  }
+
+  function hidePopup() {
+    popup.classList.add('hidden');
+  }
 
   example.addEventListener("click", function () {
     fetch('https://jsonplaceholder.typicode.com/posts')
@@ -15,18 +24,26 @@
   })
 
   cw1.addEventListener("click", function () {
-    answer.innerHTML = "<>Loading...</p>"
+    showPopup();
 
     fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
       .then(posts => {
         setTimeout(() => {
-        console.table(posts);
+        hidePopup();
+        console.log(posts);
 
-        answer.innerHTML = '<p>Dane w konsoli.</p>';
+        let html = '<ul>';
+        posts.forEach(post => {
+          html += `<li><strong>${post.title}</strong><br>${post.body}</li>`;
+        });
+        html += '</ul>';
+
+        answer.innerHTML = html;
       }, 1500);
       })
       .catch(err => {
+        hidePopup();
         console.error(err);
         answer.innerHTML = '<p>Błąd podczas pobierania danych.</p>';
       });
@@ -40,7 +57,14 @@
       .then(post => {
         console.log(post);
 
-        answer.innerHTML = '<p>Dane w konsoli.</p>';
+        let html = `
+          <div style="border:1px solid #ccc; padding:10px; border-radius:8px; max-width:600px;">
+            <h3>${post.title}</h3>
+            <p>${post.body}</p>
+          </div>
+        `;
+
+        answer.innerHTML = html;
       })
       .catch(err => {
         console.error(err);
