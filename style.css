@@ -1,4 +1,53 @@
-html {
-  height: 100%;
-  width: 100%;
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f7ff;
+  color: #222;
+  margin: 20px;
+  text-align: justify;
+}
+
+.buttons {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  margin: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+#answer {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: justify;
+}
+
+#answer ul {
+  list-style: none;
+  padding: 0;
+}
+
+#answer li {
+  background: #eef2ff;
+  border: 1px solid #ccd4ff;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+em {
+  color: #555;
 }
