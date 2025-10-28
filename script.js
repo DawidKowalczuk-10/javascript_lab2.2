@@ -21,15 +21,9 @@
       .then(response => response.json())
       .then(posts => {
         setTimeout(() => {
-        console.log(posts);
+        console.table(posts);
 
-        let html = '<ul>';
-        posts.forEach(post => {
-          html += `<li><strong>${post.title}</strong><br>${post.body}</li>`;
-        });
-        html += '</ul>';
-
-        answer.innerHTML = html;
+        answer.innerHTML = '<p>Dane w konsoli.</p>';
       }, 1500);
       })
       .catch(err => {
@@ -46,14 +40,7 @@
       .then(post => {
         console.log(post);
 
-        let html = `
-          <div style="border:1px solid #ccc; padding:10px; border-radius:8px; max-width:600px;">
-            <h3>${post.title}</h3>
-            <p>${post.body}</p>
-          </div>
-        `;
-
-        answer.innerHTML = html;
+        answer.innerHTML = '<p>Dane w konsoli.</p>';
       })
       .catch(err => {
         console.error(err);
